@@ -44,8 +44,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve static files
-app.use(express.static(path.join(__dirname, '../static')));
+// Serve static files from VitePress build
+app.use(express.static(path.join(__dirname, '../docs/.vitepress/dist')));
 
 // Health check endpoint
 app.get('/health', (req, res) => {
@@ -54,7 +54,7 @@ app.get('/health', (req, res) => {
 
 // Main page
 app.get('/', (req, res) => {
-  const staticPath = path.join(__dirname, '../static/index.html');
+  const staticPath = path.join(__dirname, '../docs/.vitepress/dist/index.html');
   
   if (fs.existsSync(staticPath)) {
     res.sendFile(staticPath);
@@ -62,7 +62,7 @@ app.get('/', (req, res) => {
     res.status(404).send(`
       <html><body>
         <h1>Setup Required</h1>
-        <p>Static files not found. Please ensure the static directory exists with index.html</p>
+        <p>Static files not found. Please run "npm run docs:build" to build the documentation.</p>
         <p>Current directory: ${process.cwd()}</p>
       </body></html>
     `);
